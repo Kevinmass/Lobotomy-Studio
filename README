@@ -1,0 +1,199 @@
+# AI Studio Local
+
+Plataforma modular de generación local de imágenes y video con IA utilizando modelos open source de Hugging Face y pipelines expandibles orientados a experimentación, automatización y escalabilidad progresiva.
+
+---
+
+# Objetivos del proyecto
+
+Este proyecto busca construir una workstation creativa local capaz de:
+
+- Generar imágenes mediante modelos diffusion
+- Generar video IA localmente
+- Ejecutar múltiples modelos intercambiables
+- Probar workflows experimentales
+- Automatizar pipelines creativos
+- Escalar progresivamente desde modelos livianos hasta modelos avanzados
+- Evitar dependencias de plataformas con créditos/tokens limitados
+
+---
+
+# Filosofía del proyecto
+
+La arquitectura está diseñada para ser:
+
+- Modular
+- Expandible
+- Desacoplada
+- Reutilizable
+- Hardware-aware
+- Orientada a pipelines
+
+La idea principal es evitar acoplar el sistema a un modelo específico, permitiendo reemplazar modelos, pipelines o interfaces sin reescribir el núcleo del proyecto.
+
+---
+
+# Características principales
+
+## Generación de imágenes
+- txt2img
+- img2img
+- inpainting
+- upscaling
+- batch generation
+- LoRA support
+- embeddings
+- ControlNet (futuro)
+
+## Generación de video
+- text-to-video
+- image-to-video
+- frame interpolation
+- animation workflows
+- temporal consistency pipelines
+
+## Gestión de modelos
+- descarga automática desde Hugging Face
+- cache local
+- registry centralizado
+- carga dinámica
+- quantization
+- CPU/GPU offloading
+
+## Infraestructura
+- scheduler de jobs
+- colas de ejecución
+- perfiles de hardware
+- persistencia de metadata
+- benchmarking
+
+---
+
+# Stack tecnológico
+
+## Backend
+- Python
+- PyTorch
+- Diffusers
+- FastAPI
+
+## Frontend
+- React
+- Tauri
+
+## IA / Modelos
+- Hugging Face
+- Diffusers
+- ComfyUI workflows
+
+## Base de datos
+- SQLite
+
+## GPU
+- CUDA
+- xFormers
+- Flash Attention (futuro)
+
+---
+
+# Arquitectura del proyecto
+
+```text
+ai-studio/
+│
+├── apps/
+│   ├── cli/
+│   ├── desktop/
+│   └── web/
+│
+├── core/
+│   ├── config/
+│   ├── pipelines/
+│   ├── models/
+│   ├── inference/
+│   ├── scheduler/
+│   ├── storage/
+│   └── utils/
+│
+├── models/
+│   ├── image/
+│   ├── video/
+│   ├── loras/
+│   └── embeddings/
+│
+├── workflows/
+│   ├── image/
+│   ├── video/
+│   └── experimental/
+│
+├── outputs/
+│   ├── images/
+│   ├── videos/
+│   └── previews/
+│
+├── scripts/
+│
+├── docker/
+│
+├── requirements/
+│
+├── IMPLEMENTATION_PLAN.md
+│
+└── README.md
+
+---
+
+# Setup / Installation
+
+## Prerrequisitos
+
+- Python 3.11+
+- Git
+- (Opcional) GPU NVIDIA con CUDA para aceleración
+
+## Instalación rápida
+
+```bash
+# 1. Clonar el repositorio
+git clone <repo-url> ai-studio
+cd ai-studio
+
+# 2. Crear entorno virtual e instalar dependencias base
+python -m venv .venv
+source .venv/bin/activate  # Linux/Mac
+# .venv\Scripts\activate   # Windows
+
+pip install -r requirements/base.txt
+pip install -e .
+
+# 3. (Opcional) Dependencias GPU
+pip install -r requirements/gpu.txt
+```
+
+## Verificar instalación
+
+```bash
+python -c "import core; print('✅ Core module loaded')"
+ai-studio --help
+```
+
+---
+
+# Estado del proyecto
+
+| Sprint | Estado     | Descripción                          |
+|--------|------------|--------------------------------------|
+| 0      | ✅ Hecho   | Fundación: estructura, configs, setup |
+| 1      | ⬜ Pendiente | Configuration Manager + Hardware     |
+| 2      | ⬜ Pendiente | Pipeline txt2img funcional           |
+| 3      | ⬜ Pendiente | img2img, inpainting, upscaling       |
+| 4      | ⬜ Pendiente | Model Registry + LoRA support        |
+| 5      | ⬜ Pendiente | Workflow Engine (ComfyUI-style)      |
+| 6      | ⬜ Pendiente | Scheduler + SQLite persistencia      |
+| 7      | ⬜ Pendiente | Video IA (AnimateDiff)               |
+| 8      | ⬜ Pendiente | FastAPI Backend                      |
+| 9      | ⬜ Pendiente | Frontend React + Tauri               |
+| 10     | ⬜ Pendiente | Agentes IA internos                  |
+| 11     | ⬜ Pendiente | LoRA Training + Ecosistema avanzado  |
+
+Ver [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md) para detalles de cada sprint.

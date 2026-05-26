@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment
+.env
+.env.local
+
+# Hugging Face cache
+~/.cache/huggingface/
+models/
+
+# Outputs (gitkeep only)
+outputs/images/*
+!outputs/images/.gitkeep
+outputs/videos/*
+!outputs/videos/.gitkeep
+outputs/previews/*
+!outputs/previews/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker/data/
+
+# Logs
+*.log
+logs/
+
+# SQLite databases (except schema templates)
+*.db
+*.sqlite
+!core/storage/schema.sql
+
+# Config overrides
+*.local.yaml
+*.local.json

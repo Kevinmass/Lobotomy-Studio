@@ -1,0 +1,14 @@
+{
+    "nodes": {
+        "txt2img": {
+            "type": "txt2img",
+            "params": {
+                "prompt": "a cat",
+                "width": 512,
+                "height": 512,
+                "num_inference_steps": 30,
+                "guidance_scale": 7.0
+            }
+        }
+    }
+}

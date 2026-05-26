@@ -1,0 +1,26 @@
+# GPU dependencies for AI Studio Local
+# These are installed with: pip install -r requirements/gpu.txt
+# PyTorch installation is system-dependent:
+#   CUDA 12.1: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+#   CUDA 11.8: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+#   CPU-only: pip install torch torchvision
+
+-r base.txt
+
+# PyTorch (version pinned, install via platform-specific command above)
+# torch>=2.2.0
+# torchvision>=0.17.0
+
+# Diffusers
+diffusers>=0.27.0
+transformers>=4.37.0
+accelerate>=0.27.0
+safetensors>=0.4.0
+
+# Performance
+xformers>=0.0.25
+triton>=2.2.0
+
+# Video processing
+opencv-python>=4.9.0
+imageio[ffmpeg]>=2.34.0

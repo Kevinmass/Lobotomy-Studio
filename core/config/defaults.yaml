@@ -1,0 +1,117 @@
+# AI Studio Local — Default Configuration
+# This file is loaded as the baseline configuration.
+# User overrides can be placed in a local config file (config.local.yaml).
+
+version: "0.1.0"
+app_name: "AI Studio Local"
+
+# ──────────────────────────────────────────────
+# Hardware / Device
+# ──────────────────────────────────────────────
+hardware:
+  device: auto                        # auto | cpu | cuda | mps
+  dtype: fp16                         # fp32 | fp16 | bf16 | int8
+  enable_cpu_offload: false
+  enable_attention_slicing: false
+  vram_usage_threshold: 0.9
+
+# ──────────────────────────────────────────────
+# Model Registry
+# ──────────────────────────────────────────────
+models:
+  - id: sd-turbo
+    repo_id: stabilityai/sd-turbo
+    pipeline_type: txt2img
+    variant: fp16
+    default: true
+    allow_quantization: true
+    max_batch_size: 4
+
+  - id: sdxl-turbo
+    repo_id: stabilityai/sdxl-turbo
+    pipeline_type: txt2img
+    variant: fp16
+    default: false
+    allow_quantization: true
+    max_batch_size: 2
+
+  - id: sd-1.5
+    repo_id: runwayml/stable-diffusion-v1-5
+    pipeline_type: txt2img
+    default: false
+    allow_quantization: true
+    max_batch_size: 4
+
+  - id: sd-inpainting
+    repo_id: runwayml/stable-diffusion-inpainting
+    pipeline_type: inpainting
+    default: true
+    allow_quantization: true
+    max_batch_size: 2
+
+  - id: sd-image-variations
+    repo_id: lambdalabs/sd-image-variations-diffusers
+    pipeline_type: img2img
+    default: true
+    allow_quantization: true
+    max_batch_size: 2
+
+  - id: stable-video-diffusion
+    repo_id: stabilityai/stable-video-diffusion-img2vid
+    pipeline_type: image-to-video
+    variant: fp16
+    default: true
+    allow_quantization: false
+    max_batch_size: 1
+
+# ──────────────────────────────────────────────
+# Image Pipeline Defaults
+# ──────────────────────────────────────────────
+image_pipeline:
+  default_steps: 30
+  default_cfg_scale: 7.0
+  default_width: 512
+  default_height: 512
+  max_width: 2048
+  max_height: 2048
+  enable_safety_checker: false
+
+# ──────────────────────────────────────────────
+# Video Pipeline Defaults
+# ──────────────────────────────────────────────
+video_pipeline:
+  default_num_frames: 16
+  default_fps: 8
+  max_frames: 64
+  enable_frame_interpolation: true
+
+# ──────────────────────────────────────────────
+# Job Scheduler
+# ──────────────────────────────────────────────
+scheduler:
+  max_concurrent_jobs: 1
+  queue_capacity: 100
+  poll_interval_seconds: 1.0
+  default_priority: 5
+  enable_retry: true
+  max_retries: 3
+  retry_delay_seconds: 5.0
+
+# ──────────────────────────────────────────────
+# Storage / Outputs
+# ──────────────────────────────────────────────
+storage:
+  output_dir: ./outputs
+  images_subdir: images
+  videos_subdir: videos
+  previews_subdir: previews
+  save_metadata_sidecar: true
+  db_path: ./data/ai_studio.db
+
+# ──────────────────────────────────────────────
+# Logging
+# ──────────────────────────────────────────────
+logging:
+  level: INFO
+  file: null
+  format: "%(asctime)s | %(levelname)-8s | %(name)s | %(message)s"

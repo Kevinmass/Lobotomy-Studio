@@ -1,0 +1,78 @@
+# AI Studio Local — Extended Model Catalog
+# This file provides additional metadata and recommended LoRAs/embeddings
+# for known models. It extends the base configuration in defaults.yaml.
+
+models:
+  - id: sd-turbo
+    repo_id: stabilityai/sd-turbo
+    pipeline_type: txt2img
+    variant: fp16
+    description: "Fast distilled SD model for real-time generation"
+    recommended_loras:
+      - name: detail_enhancer
+        path: "latent-consistency/lcm-lora-sdturbo"
+        default_weight: 0.8
+    recommended_embeddings: []
+    tags: ["fast", "distilled", "real-time"]
+
+  - id: sdxl-turbo
+    repo_id: stabilityai/sdxl-turbo
+    pipeline_type: txt2img
+    variant: fp16
+    description: "Fast distilled SDXL model for high-quality real-time gen"
+    recommended_loras:
+      - name: lcm_lora
+        path: "latent-consistency/lcm-lora-sdxl"
+        default_weight: 0.8
+    recommended_embeddings: []
+    tags: ["fast", "sdxl", "high-quality"]
+
+  - id: sd-1.5
+    repo_id: runwayml/stable-diffusion-v1-5
+    pipeline_type: txt2img
+    description: "Stable Diffusion 1.5 base model"
+    recommended_loras:
+      - name: lora_lib
+        path: "lora-library/sd15-lora"
+        default_weight: 0.7
+    recommended_embeddings:
+      - name: "bad_prompt"
+        path: "embeddings/bad_prompt_v2.pt"
+    tags: ["sd15", "base", "versatile"]
+
+  - id: sd-xl
+    repo_id: stabilityai/stable-diffusion-xl-base-1.0
+    pipeline_type: txt2img
+    variant: fp16
+    description: "Stable Diffusion XL base model"
+    recommended_loras:
+      - name: detail_enhancer
+        path: "lora-library/sdxl-detail-enhancer"
+        default_weight: 0.6
+    recommended_embeddings: []
+    tags: ["sdxl", "base", "high-quality"]
+
+  - id: sd-inpainting
+    repo_id: runwayml/stable-diffusion-inpainting
+    pipeline_type: inpainting
+    description: "Stable Diffusion inpainting model"
+    recommended_loras: []
+    recommended_embeddings: []
+    tags: ["inpainting"]
+
+  - id: sd-image-variations
+    repo_id: lambdalabs/sd-image-variations-diffusers
+    pipeline_type: img2img
+    description: "Image variations model (img2img)"
+    recommended_loras: []
+    recommended_embeddings: []
+    tags: ["img2img", "variations"]
+
+  - id: stable-video-diffusion
+    repo_id: stabilityai/stable-video-diffusion-img2vid
+    pipeline_type: image-to-video
+    variant: fp16
+    description: "Stable Video Diffusion (image to video)"
+    recommended_loras: []
+    recommended_embeddings: []
+    tags: ["video"]

@@ -1,0 +1,18 @@
+# Development dependencies for AI Studio Local
+# These are installed with: pip install -r requirements/dev.txt
+
+-r base.txt
+
+# Testing
+pytest>=8.0
+pytest-cov>=4.0
+
+# Code quality
+black>=24.0
+ruff>=0.3.0
+mypy>=1.8.0
+pre-commit>=3.6.0
+
+# Documentation
+mkdocs>=1.5.0
+mkdocstrings[python]>=0.24.0
